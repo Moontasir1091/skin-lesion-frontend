@@ -35,7 +35,7 @@ analyzeBtn.addEventListener('click', async () => {
 
     try {
         // 🚀 আমাদের নতুন লোকালটানেল লাইভ লিংক এবং বাইপাস হেডার
-        const response = await fetch("https://free-rivers-kiss.loca.lt/predict", {
+        const response = await fetch("https://shaggy-zoos-cheer.loca.lt/predict", {
             method: "POST",
             headers: {
                 "Bypass-Tunnel-Reminder": "true"
