@@ -34,9 +34,12 @@ analyzeBtn.addEventListener('click', async () => {
     formData.append("file", selectedFile);
 
     try {
-        // 🚀 আমাদের ক্লাউডফ্লেয়ার লাইভ লিংক এবং /predict এন্ডপয়েন্ট
-        const response = await fetch("https://oops-completely-oak-stroke.trycloudflare.com/predict", {
+        // 🚀 আমাদের নতুন লোকালটানেল লাইভ লিংক এবং বাইপাস হেডার
+        const response = await fetch("https://free-rivers-kiss.loca.lt/predict", {
             method: "POST",
+            headers: {
+                "Bypass-Tunnel-Reminder": "true"
+            },
             body: formData
         });
 
