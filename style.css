@@ -1,0 +1,57 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop');
+  background-size: cover; background-position: center; background-attachment: fixed;
+  color: #fff; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+}
+
+.bg-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 27, 75, 0.75) 100%);
+  backdrop-filter: blur(10px); z-index: -1;
+}
+
+.dashboard-wrapper {
+  display: flex; flex-wrap: wrap; width: 95%; max-width: 1200px; margin: 40px auto;
+  background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 30px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5); overflow: hidden;
+}
+
+.info-panel {
+  flex: 1; min-width: 350px; padding: 50px;
+  background: linear-gradient(to bottom, rgba(56, 189, 248, 0.1), rgba(139, 92, 246, 0.1));
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.brand { font-size: 2.5rem; font-weight: 700; color: #38bdf8; margin-bottom: 20px; }
+.info-text { color: #cbd5e1; line-height: 1.6; margin-bottom: 30px; }
+.feature-list { list-style: none; }
+.feature-list li {
+  background: rgba(255, 255, 255, 0.05); margin-bottom: 15px; padding: 15px;
+  border-radius: 15px; display: flex; align-items: center; gap: 15px;
+}
+.feature-icon { font-size: 1.5rem; background: rgba(255,255,255,0.1); padding: 10px; border-radius: 12px; }
+
+.scanner-panel { flex: 1.5; min-width: 350px; padding: 50px; display: flex; flex-direction: column; justify-content: center; }
+
+.upload-box {
+  border: 2px dashed rgba(56, 189, 248, 0.5); border-radius: 20px; padding: 60px 20px;
+  text-align: center; background: rgba(15, 23, 42, 0.3); transition: all 0.3s;
+}
+.upload-box:hover { background: rgba(56, 189, 248, 0.1); border-color: #38bdf8; }
+
+.btn { display: inline-block; padding: 15px 35px; border-radius: 50px; font-weight: 600; cursor: pointer; border: none; }
+.btn-upload { background: #38bdf8; color: #0f172a; }
+.btn-analyze { background: linear-gradient(135deg, #10b981, #059669); color: white; width: 100%; margin-top: 20px; }
+.btn-analyze:disabled { background: #475569; cursor: not-allowed; }
+
+.image-preview-container { text-align: center; }
+.preview-img { width: 100%; max-height: 300px; object-fit: contain; border-radius: 15px; border: 2px solid rgba(255,255,255,0.1); }
+
+.result-box { margin-top: 30px; padding: 30px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 20px; text-align: center; }
+.disease-title { color: #fca5a5; font-size: 2.5rem; margin: 10px 0; }
+.confidence-badge { padding: 5px 15px; background: rgba(56, 189, 248, 0.2); border-radius: 20px; color: #38bdf8; font-weight: bold; }
+.gradcam-img { width: 100%; max-width: 400px; border-radius: 15px; margin-top: 20px; border: 3px solid #38bdf8; }

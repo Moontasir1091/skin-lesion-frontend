@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuromedic AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-overlay"></div>
+    <div class="dashboard-wrapper">
+        
+        <!-- Left Information Panel -->
+        <div class="info-panel">
+            <h1 class="brand">Neuromedic AI</h1>
+            <p class="info-text">Advanced diagnostic tool powered by Deep Learning. Upload a clinical skin image for instant analysis.</p>
+            <ul class="feature-list">
+                <li>
+                    <span class="feature-icon">🧠</span>
+                    <div><h4 style="color: #38bdf8; margin:0;">Architecture</h4><p style="font-size: 0.9rem; color: #94a3b8; margin:0;">Real U-Net + Swin-Base</p></div>
+                </li>
+                <li>
+                    <span class="feature-icon">🎯</span>
+                    <div><h4 style="color: #38bdf8; margin:0;">Accuracy</h4><p style="font-size: 0.9rem; color: #94a3b8; margin:0;">99.62% Tested Precision</p></div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Right Scanner Panel -->
+        <div class="scanner-panel">
+            <!-- Upload Box -->
+            <div id="upload-box" class="upload-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/3342/3342137.png" alt="upload" style="width: 80px; margin-bottom: 20px; opacity: 0.8;">
+                <h2 style="margin-bottom: 10px;">Upload Lesion Image</h2>
+                <p style="color: #94a3b8; margin-bottom: 30px;">Click to browse files</p>
+                
+                <label class="btn btn-upload">
+                    Browse Files
+                    <input id="file-input" type="file" accept="image/*" style="display: none;">
+                </label>
+            </div>
+
+            <!-- Preview Box (Hidden by default) -->
+            <div id="preview-box" class="image-preview-container" style="display: none;">
+                <h3 style="color: #e2e8f0; margin-bottom: 15px;">Target Image Loaded</h3>
+                <img id="preview-img" src="" alt="Preview" class="preview-img">
+                <button id="analyze-btn" class="btn btn-analyze">🔍 Run AI Analysis</button>
+            </div>
+
+            <!-- Result Box (Hidden by default) -->
+            <div id="result-box" class="result-box" style="display: none;">
+                <p style="text-transform: uppercase; letter-spacing: 2px; color: #94a3b8; font-size: 0.9rem;">Diagnosis Complete</p>
+                <h2 id="disease-title" class="disease-title"></h2>
+                <span id="confidence-badge" class="confidence-badge"></span>
+                
+                <div style="margin-top: 30px;">
+                    <h4 style="color: #e2e8f0;">Neural Attention Map (Grad-CAM)</h4>
+                    <img id="gradcam-img" src="" alt="Grad-CAM Visualization" class="gradcam-img">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript ফাইল কানেক্ট করা হলো -->
+    <script src="script.js"></script>
+</body>
+</html>
