@@ -35,7 +35,7 @@ analyzeBtn.addEventListener('click', async () => {
 
     try {
         // 🚀 আমাদের ক্লাউডফ্লেয়ার লাইভ লিংক এবং /predict এন্ডপয়েন্ট
-        const response = await fetch("https://sunny-sticks-journalism-fed.trycloudflare.com/predict", {
+        const response = await fetch("https://oops-completely-oak-stroke.trycloudflare.com/predict", {
             method: "POST",
             body: formData
         });
