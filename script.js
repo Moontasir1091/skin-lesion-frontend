@@ -11,7 +11,7 @@ const gradcamImg = document.getElementById('gradcam-img');
 let selectedFile = null;
 
 // আপনার রেন্ডারের লাইভ লিংকটি এখানে বসান (শেষে কোনো স্ল্যাশ '/' দিবেন না)
-const API_BASE_URL = "https://your-app-name.onrender.com"; 
+const API_BASE_URL = "https://skin-lesion-backend-4.onrender.com"; 
 
 // ছবি সিলেক্ট করার পর প্রিভিউ দেখানো
 fileInput.addEventListener('change', (e) => {
