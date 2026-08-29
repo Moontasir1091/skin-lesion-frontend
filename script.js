@@ -10,6 +10,9 @@ const gradcamImg = document.getElementById('gradcam-img');
 
 let selectedFile = null;
 
+// আপনার রেন্ডারের লাইভ লিংকটি এখানে বসান (শেষে কোনো স্ল্যাশ '/' দিবেন না)
+const API_BASE_URL = "https://your-app-name.onrender.com"; 
+
 // ছবি সিলেক্ট করার পর প্রিভিউ দেখানো
 fileInput.addEventListener('change', (e) => {
     if (e.target.files.length > 0) {
@@ -34,29 +37,43 @@ analyzeBtn.addEventListener('click', async () => {
     formData.append("file", selectedFile);
 
     try {
-        // 🚀 আমাদের নতুন লোকালটানেল লাইভ লিংক এবং বাইপাস হেডার
-        const response = await fetch("https://shaggy-zoos-cheer.loca.lt/predict", {
+        // ১. ক্লাসিফিকেশন রেজাল্ট পাওয়ার জন্য কল
+        const predictResponse = await fetch(`${API_BASE_URL}/predict`, {
             method: "POST",
-            headers: {
-                "Bypass-Tunnel-Reminder": "true"
-            },
             body: formData
         });
 
-        if (!response.ok) {
-            throw new Error(`Server error: ${response.status}`);
+        if (!predictResponse.ok) {
+            throw new Error(`Prediction API error: ${predictResponse.status}`);
         }
 
-        const data = await response.json();
+        const data = await predictResponse.json();
 
-        // রেজাল্ট দেখানো
-        diseaseTitle.innerText = data.prediction;
-        confidenceBadge.innerText = `Confidence: ${data.confidence}`;
-        gradcamImg.src = `data:image/jpeg;base64,${data.gradcam_image}`;
+        // 0 মানে Normal, 1 মানে Skin Lesion (আপনার মডেল অনুযায়ী টেক্সট সেট করা হলো)
+        const predictionText = data.predicted_class === 1 ? "Skin Lesion Detected" : "Normal/Benign";
+        
+        diseaseTitle.innerText = predictionText;
+        confidenceBadge.innerText = `Confidence: ${data.confidence}%`;
 
+        // ২. সেগমেন্টেশন মাস্ক (ছবি) পাওয়ার জন্য কল
+        const maskResponse = await fetch(`${API_BASE_URL}/predict-mask`, {
+            method: "POST",
+            body: formData
+        });
+
+        if (!maskResponse.ok) {
+            throw new Error(`Mask API error: ${maskResponse.status}`);
+        }
+
+        // বাইনারি ইমেজ ডেটা (Blob) হিসেবে পড়া
+        const imageBlob = await maskResponse.blob();
+        gradcamImg.src = URL.createObjectURL(imageBlob);
+
+        // সবকিছু ঠিক থাকলে রেজাল্ট বক্স দেখানো
         resultBox.style.display = 'block';
+
     } catch (error) {
-        alert("⚠️ সার্ভারের সাথে যোগাযোগ করা যাচ্ছে না। Google Colab রানিং আছে কিনা চেক করুন।");
+        alert("⚠️ সার্ভারের সাথে যোগাযোগ করা যাচ্ছে না। Render সার্ভার লাইভ আছে কিনা চেক করুন।");
         console.error(error);
     }
 
